@@ -36,12 +36,6 @@
             border: 1px solid #e2e8f0;
         }
 
-        .bl-security-strip {
-            background: linear-gradient(90deg, #0277bd 0%, #0288d1 55%, #0097a7 100%);
-            color: #ffffff;
-            min-height: 40px;
-        }
-
         .bl-sidebar {
             background: #ffffff;
             border-right: 1px solid #e2e8f0;
@@ -91,7 +85,7 @@
             border-radius: 6px;
             overflow: hidden;
             display: grid;
-            grid-template-columns: 120px repeat(6, 1fr) 120px;
+            grid-template-columns: 110px repeat(6, 1fr) 110px;
             color: #ffffff;
         }
 
@@ -123,7 +117,7 @@
 
         .bl-week-cell.active-day {
             background: #ffffff;
-            color: #1e293b;
+            color: #00924d;
             box-shadow: inset 0 -3px 0 #00a859;
         }
 
@@ -221,47 +215,6 @@
         .bc-cell-tzhb { background: #fdf2f8; }
         .bc-cell-calc { background: #f0fdf4; font-weight: 700; }
 
-        .iphone-net-pill {
-            background: #f1f5f9;
-            border: 1px solid #e2e8f0;
-            border-radius: 7px;
-            padding: 4px 8px;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            user-select: none;
-        }
-        .iphone-net-pill.offline-glass {
-            background: #fef2f2;
-            border-color: #fecaca;
-        }
-        .iphone-bars-wrap {
-            display: inline-flex;
-            align-items: flex-end;
-            gap: 2px;
-            height: 13px;
-        }
-        .iphone-bar-col {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 1.5px;
-        }
-        .iphone-bar-stick {
-            width: 2.5px;
-            border-radius: 1.5px;
-            background: #cbd5e1;
-        }
-        .iphone-bar-stick.active { background: #00a859; }
-        .iphone-bar-dot {
-            width: 2.5px;
-            height: 2.5px;
-            border-radius: 1px;
-            background: #cbd5e1;
-        }
-        .iphone-bar-dot.active { background: #00a859; }
-
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(3px); }
             to { opacity: 1; transform: translateY(0); }
@@ -324,7 +277,7 @@
             transition: transform 0.2s ease, opacity 0.2s ease;
             z-index: 99999999;
             width: 90%;
-            max-width: 380px;
+            max-width: 360px;
         }
         #ios-toast-container.show {
             transform: translateX(-50%) translateY(0);
@@ -361,7 +314,7 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-    <!-- BilimLand Logo Template -->
+    <!-- Logo Template -->
     <template id="bilimland-logo-tpl">
         <span class="inline-flex items-center gap-2 select-none">
             <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
@@ -371,7 +324,7 @@
                 <path d="M10.8 12.2H13.6M10.8 15.2H13.6M18.4 12.2H21.2M18.4 15.2H21.2" stroke="#00A859" stroke-width="1.6" stroke-linecap="round"/>
             </svg>
             <span class="font-extrabold text-[18px] tracking-tight leading-none">
-                <span class="text-[#00a859]">Bilim</span><span class="text-slate-800">Land</span>
+                <span class="text-[#00a859]">Bilim</span><span class="text-slate-800">Class</span>
             </span>
         </span>
     </template>
@@ -402,7 +355,7 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- 1. LOGIN VIEW                              -->
+    <!-- 1. LOGIN VIEW (BILIMCLASS STYLE)           -->
     <!-- ========================================== -->
     <div id="login-section" class="min-h-screen flex flex-col justify-between bg-white">
         <header class="bg-white border-b border-slate-200 px-5 md:px-10 h-14 flex items-center justify-between">
@@ -449,47 +402,43 @@
                     <div id="cyber-lockdown-banner" class="hidden bg-white/95 text-slate-900 rounded-xl p-3.5 max-w-md border border-amber-300 shadow">
                         <div id="cyber-lockdown-message" class="text-xs font-bold whitespace-pre-line leading-relaxed"></div>
                     </div>
-
-                    <div class="max-w-lg space-y-2">
-                        <div class="flex items-center gap-3 text-xs font-extrabold tracking-widest uppercase text-emerald-100">
-                            <span class="flex-1 h-px bg-emerald-200/40"></span>
-                            <span id="school-badge-text">МЕМЛЕКЕТТІК МЕКТЕПТЕР</span>
-                            <span class="flex-1 h-px bg-emerald-200/40"></span>
-                        </div>
-                        <p id="login-desc-1" class="text-xs text-emerald-50/95 leading-relaxed">
-                            BilimLand жүйесіне кіру үшін мектеп базасындағы логин мен құпиясөзді пайдаланыңыз.
-                        </p>
-                    </div>
                 </div>
 
                 <div class="lg:col-span-5 flex justify-center lg:justify-end">
-                    <div class="bl-login-card w-full max-w-[380px] p-6 sm:p-8">
-                        <h2 id="login-title" class="text-center text-base font-extrabold text-slate-800 tracking-wide uppercase mb-5">
+                    <div class="bl-login-card w-full max-w-[390px] p-6 sm:p-7">
+                        <h2 id="login-title" class="text-center text-base font-extrabold text-slate-800 tracking-wide uppercase mb-4">
                             КІРУ
                         </h2>
 
-                        <form onsubmit="handleLogin(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 gap-2 mb-4">
+                            <button type="button" onclick="focusRoleLogin('parent')" class="w-full py-2 px-3 rounded-lg border border-[#00a859] text-[#00924d] bg-emerald-50/60 hover:bg-emerald-100/70 font-bold text-xs">
+                                Ата-ана ретінде кіру
+                            </button>
+                            <button type="button" onclick="openStudentAuthModal()" class="w-full py-2 px-3 rounded-lg border border-slate-200 text-slate-800 bg-slate-50 hover:bg-slate-100 font-bold text-xs">
+                                Оқушы ретінде кіру/тіркелу
+                            </button>
+                        </div>
+
+                        <form onsubmit="handleLogin(event)" class="space-y-3.5 border-t border-slate-100 pt-3.5">
                             <div>
                                 <div class="flex items-center justify-between mb-1">
                                     <label id="lbl-user" class="text-xs font-semibold text-slate-700">Логин:</label>
-                                    <button type="button" onclick="openBilimWebQRModal()" class="text-[11px] font-semibold text-[#00a859] hover:underline">
-                                        BilimWeb QR
-                                    </button>
+                                    <span id="role-login-hint" class="text-[10px] font-bold text-[#00a859]"></span>
                                 </div>
-                                <input type="text" id="login-username" class="w-full px-3.5 py-2.5 text-xs text-slate-800" required>
+                                <input type="text" id="login-username" class="w-full px-3.5 py-2 text-xs text-slate-800" required>
                             </div>
 
                             <div>
                                 <label id="lbl-pass" class="block text-xs font-semibold text-slate-700 mb-1">Құпиясөз:</label>
                                 <div class="relative">
-                                    <input type="password" id="login-password" class="w-full px-3.5 py-2.5 pr-9 text-xs text-slate-800" required>
+                                    <input type="password" id="login-password" class="w-full px-3.5 py-2 pr-9 text-xs text-slate-800" required>
                                     <button type="button" onclick="toggleLoginPasswordVisibility()" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700 text-[11px] font-bold">
                                         PK
                                     </button>
                                 </div>
                             </div>
 
-                            <div id="login-error" class="hidden text-rose-700 text-xs text-center font-semibold bg-rose-50 p-2.5 rounded-lg border border-rose-200"></div>
+                            <div id="login-error" class="hidden text-rose-700 text-xs text-center font-semibold bg-rose-50 p-2 rounded-lg border border-rose-200"></div>
 
                             <button type="submit" id="btn-login" class="w-full py-2.5 bg-[#00a859] hover:bg-[#00924d] text-white rounded-lg font-bold text-xs">
                                 Кіру
@@ -501,29 +450,41 @@
         </main>
 
         <footer class="bg-white border-t border-slate-200 px-5 md:px-10 py-3 text-[11px] text-slate-500 flex justify-between items-center">
-            <div>BilimLand</div>
+            <div>BilimClass</div>
             <div class="text-[#00a859] font-semibold">2026–2027</div>
         </footer>
+    </div>
+
+    <!-- Student Login / Register Modal -->
+    <div id="student-auth-modal" class="ios-modal-backdrop hidden animate-fade" onclick="if(event.target.id==='student-auth-modal') closeStudentAuthModal()">
+        <div class="bg-white border border-slate-200 rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-2.5">
+                <div class="flex gap-4 text-xs font-bold">
+                    <button type="button" id="st-tab-login" onclick="switchStudentAuthTab('login')" class="pb-1 border-b-2 border-[#00a859] text-[#00a859]">Оқушы кіру</button>
+                    <button type="button" id="st-tab-reg" onclick="switchStudentAuthTab('reg')" class="pb-1 border-b-2 border-transparent text-slate-500">Тіркелу</button>
+                </div>
+                <button type="button" onclick="closeStudentAuthModal()" class="text-slate-400 hover:text-slate-700 text-xs font-bold">X</button>
+            </div>
+
+            <form id="student-modal-login-form" onsubmit="handleStudentModalLogin(event)" class="space-y-3">
+                <input type="text" id="st-login-user" placeholder="Логин" class="w-full px-3 py-2 text-xs" required>
+                <input type="password" id="st-login-pass" placeholder="Құпиясөз" class="w-full px-3 py-2 text-xs" required>
+                <button type="submit" class="w-full py-2 bg-[#00a859] hover:bg-[#00924d] text-white rounded-lg font-bold text-xs">Кіру</button>
+            </form>
+
+            <form id="student-modal-reg-form" onsubmit="handleStudentModalRegister(event)" class="space-y-3 hidden">
+                <input type="text" id="st-reg-name" placeholder="Аты-жөні" class="w-full px-3 py-2 text-xs" required>
+                <input type="text" id="st-reg-user" placeholder="Логин" class="w-full px-3 py-2 text-xs" required>
+                <input type="password" id="st-reg-pass" placeholder="Құпиясөз" class="w-full px-3 py-2 text-xs" required>
+                <button type="submit" class="w-full py-2 bg-[#00a859] hover:bg-[#00924d] text-white rounded-lg font-bold text-xs">Тіркелу</button>
+            </form>
+        </div>
     </div>
 
     <!-- ========================================== -->
     <!-- 2. AUTHENTICATED WORKSPACE SHELL           -->
     <!-- ========================================== -->
     <div id="dashboard-section" class="hidden min-h-screen flex flex-col">
-        <div id="top-security-bar" class="bl-security-strip px-4 py-1.5 flex items-center justify-between gap-3 text-xs">
-            <div class="w-5 hidden sm:block"></div>
-            <div class="flex items-center justify-center gap-2.5 flex-wrap text-center mx-auto">
-                <span class="w-4 h-4 rounded-full bg-white text-[#0277bd] font-black text-[10px] inline-flex items-center justify-center shrink-0">i</span>
-                <span class="font-medium">Аккаунтыңыздың қауіпсіздігін арттырыңыз</span>
-                <button type="button" onclick="openProfileModal()" class="px-2.5 py-0.5 rounded border border-white/80 hover:bg-white/15 text-[11px] font-semibold">
-                    Толығырақ
-                </button>
-            </div>
-            <button type="button" onclick="document.getElementById('top-security-bar').classList.add('hidden')" class="text-white/80 hover:text-white text-xs font-bold px-1.5">
-                X
-            </button>
-        </div>
-
         <div class="flex-1 flex min-h-0">
             <aside id="bl-left-sidebar" class="bl-sidebar w-[54px] md:w-[225px] flex flex-col justify-between py-3 px-2">
                 <div>
@@ -537,7 +498,7 @@
                 </div>
 
                 <div class="pt-3 border-t border-slate-100 px-1.5 text-[10px] text-slate-400">
-                    <div id="sidebar-footer-label" class="truncate font-semibold text-slate-500">BilimLand</div>
+                    <div id="sidebar-footer-label" class="truncate font-semibold text-slate-500">BilimClass</div>
                 </div>
             </aside>
 
@@ -547,25 +508,9 @@
                         <button type="button" onclick="goHomeTab()" class="px-2.5 py-1 rounded-lg hover:bg-slate-100 text-slate-700 font-bold text-xs">
                             Басты
                         </button>
-                        <div id="iphone-network-widget" class="hidden iphone-net-pill">
-                            <div id="iphone-signal-bars" class="iphone-bars-wrap">
-                                <div class="iphone-bar-col"><div class="iphone-bar-stick active" style="height: 4px;"></div><div class="iphone-bar-dot active"></div></div>
-                                <div class="iphone-bar-col"><div class="iphone-bar-stick active" style="height: 7px;"></div><div class="iphone-bar-dot active"></div></div>
-                                <div class="iphone-bar-col"><div class="iphone-bar-stick active" style="height: 10px;"></div><div class="iphone-bar-dot active"></div></div>
-                                <div class="iphone-bar-col"><div class="iphone-bar-stick active" style="height: 13px;"></div><div class="iphone-bar-dot active"></div></div>
-                            </div>
-                            <div id="iphone-offline-badge" class="hidden flex items-center gap-1">
-                                <span class="text-[10px] font-bold text-rose-600">Өшті</span>
-                            </div>
-                        </div>
                     </div>
 
                     <div class="flex items-center gap-3">
-                        <button type="button" onclick="openAnnouncementQuickToast()" class="px-2 py-1 rounded-lg hover:bg-slate-100 text-slate-700 font-semibold text-xs relative">
-                            Хабар
-                            <span id="bell-dot" class="hidden w-2 h-2 rounded-full bg-[#00a859] inline-block ml-0.5"></span>
-                        </button>
-
                         <select id="lang-select" onchange="changeLanguage(this.value)" class="border border-slate-200 rounded-md px-2 py-1 bg-white font-semibold text-xs text-slate-700 cursor-pointer">
                             <option value="kk">Қазақша</option>
                             <option value="ru">Русский</option>
@@ -575,14 +520,14 @@
                         <div class="relative" id="user-avatar-wrapper">
                             <button type="button" onclick="toggleUserDropdown()" class="flex items-center gap-1.5 pl-1 pr-1.5 py-1 rounded-full hover:bg-slate-100">
                                 <span id="user-initials-badge" class="w-7 h-7 rounded-full bg-[#009688] text-white font-bold text-[11px] flex items-center justify-center">
-                                    BL
+                                    BC
                                 </span>
                                 <span class="text-[10px] text-slate-500">v</span>
                             </button>
 
-                            <div id="user-dropdown-menu" class="hidden absolute right-0 mt-2 w-60 bg-white rounded-xl shadow-xl border border-slate-200 py-2 z-50 animate-fade">
+                            <div id="user-dropdown-menu" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-slate-200 py-2 z-50 animate-fade">
                                 <div class="px-4 py-2.5 border-b border-slate-100 flex items-center gap-3">
-                                    <span id="dropdown-initials-badge" class="w-9 h-9 rounded-full bg-[#009688] text-white font-bold text-xs flex items-center justify-center shrink-0">BL</span>
+                                    <span id="dropdown-initials-badge" class="w-9 h-9 rounded-full bg-[#009688] text-white font-bold text-xs flex items-center justify-center shrink-0">BC</span>
                                     <div class="min-w-0">
                                         <div id="welcome-text" class="text-xs font-bold text-slate-900 truncate"></div>
                                         <div id="welcome-role" class="text-[11px] text-slate-500 truncate"></div>
@@ -592,7 +537,7 @@
                                     Кабинет
                                 </button>
                                 <button type="button" onclick="closeUserDropdown(); switchTab('sessions_management')" class="w-full text-left px-4 py-2 text-xs text-slate-700 hover:bg-slate-50">
-                                    Құпиясөз және кіру тарихы
+                                    Сеанстар
                                 </button>
                                 <div class="border-t border-slate-100 my-1"></div>
                                 <button type="button" onclick="closeUserDropdown(); logout()" id="btn-logout" class="w-full text-left px-4 py-2 text-xs text-rose-600 font-semibold hover:bg-rose-50">
@@ -605,18 +550,15 @@
 
                 <main class="flex-1 p-4 md:p-6 max-w-[1380px] w-full mx-auto space-y-3.5">
                     <div id="limit-notice-banner" class="hidden p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs">
-                        <b class="font-bold uppercase text-[10px]">BilimLimit:</b>
-                        <span id="limit-notice-text" class="ml-1 font-medium"></span>
+                        <span id="limit-notice-text" class="font-semibold"></span>
                     </div>
 
                     <div id="warning-banner" class="hidden p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs">
-                        <b class="font-bold">Ескерту:</b>
-                        <span id="warning-reason-text" class="ml-1"></span>
+                        <span id="warning-reason-text" class="font-semibold"></span>
                     </div>
 
                     <div id="announcement-banner" class="hidden p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs">
-                        <b class="font-bold uppercase text-[10px] text-[#00a859]">Хабарландыру:</b>
-                        <span id="announcement-text" class="ml-1 font-medium"></span>
+                        <span id="announcement-text" class="font-semibold"></span>
                     </div>
 
                     <div id="active-content-panel" class="animate-fade"></div>
@@ -625,80 +567,26 @@
         </div>
     </div>
 
-    <!-- BilimWeb QR Modal -->
-    <div id="bilimweb-qr-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs hidden flex items-center justify-center p-4 z-50 animate-fade">
-        <div class="bg-white border border-slate-200 p-6 rounded-2xl max-w-sm w-full text-center shadow-xl">
-            <h3 class="text-sm font-extrabold text-slate-900 mb-3">BilimWeb QR</h3>
-            <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-200 inline-block mb-3">
-                <img id="bilimweb-qr-img" src="" alt="QR" class="w-36 h-36 mx-auto rounded-lg" />
-            </div>
-            <form onsubmit="handleBilimWebDirectLogin(event)" class="text-left space-y-2.5 border-t border-slate-100 pt-3 mb-2.5">
-                <input type="text" id="bilimweb-direct-username" class="w-full px-3 py-2 text-xs" placeholder="Логин" required>
-                <input type="password" id="bilimweb-direct-password" class="w-full px-3 py-2 text-xs" placeholder="Құпиясөз" required>
-                <button type="submit" class="w-full py-2 bg-[#00a859] hover:bg-[#00924d] text-white rounded-lg font-bold text-xs">
-                    Кіру
-                </button>
-            </form>
-            <button type="button" onclick="closeBilimWebQRModal()" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-bold text-xs">
-                Жабу
-            </button>
-        </div>
-    </div>
-
-    <!-- BilimWeb Mobile Login Modal -->
-    <div id="bilimweb-mobile-modal" class="fixed inset-0 bg-slate-900/60 hidden flex items-center justify-center p-4 z-50 animate-fade">
-        <div class="bg-white border border-slate-200 p-6 rounded-2xl max-w-md w-full space-y-3.5 shadow-xl">
-            <h3 class="text-sm font-extrabold text-slate-900 text-center">BilimWeb</h3>
-            <input type="text" id="bilimweb-login-username" placeholder="Логин" class="w-full p-2.5 text-xs font-bold">
-            <input type="password" id="bilimweb-confirm-password" placeholder="Құпиясөз" class="w-full p-2.5 text-xs">
-            <button type="button" onclick="confirmMobileQRLogin()" class="w-full py-2.5 bg-[#00a859] text-white rounded-lg font-bold text-xs">
-                Растау
-            </button>
-            <button type="button" onclick="cancelMobileQRLogin()" class="w-full py-2 bg-slate-100 text-slate-700 rounded-lg font-bold text-xs">
-                Бас тарту
-            </button>
-        </div>
-    </div>
-
     <!-- Personal Cabinet & Password Modal -->
     <div id="user-profile-modal" class="ios-modal-backdrop hidden animate-fade" onclick="if(event.target.id==='user-profile-modal') closeProfileModal()">
-        <div class="bg-white border border-slate-200 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl">
+        <div class="bg-white border border-slate-200 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
             <div class="flex justify-between items-center px-5 py-3.5 border-b border-slate-100">
-                <div class="flex gap-4 text-xs font-bold">
-                    <button type="button" id="cab-tab-general" onclick="switchCabinetModalTab('general')" class="pb-1 border-b-2 border-[#00a859] text-[#00a859]">Кабинет</button>
-                    <button type="button" id="cab-tab-security" onclick="switchCabinetModalTab('security')" class="pb-1 border-b-2 border-transparent text-slate-500">Құпиясөз және кіру тарихы</button>
-                </div>
+                <div class="text-xs font-bold text-slate-800">Кабинет</div>
                 <button type="button" onclick="closeProfileModal()" class="text-slate-400 hover:text-slate-700 text-xs font-bold px-2 py-1">X</button>
             </div>
 
-            <div id="cabinet-general-pane" class="p-5 space-y-4">
-                <div class="text-xs font-bold text-slate-700">Жалпы ақпарат</div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-[11px] text-slate-500 mb-1">Аты-жөні</label>
-                        <input type="text" id="profile-fullname-input" class="w-full px-3 py-2 text-xs font-semibold">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] text-slate-500 mb-1">Логин</label>
-                        <input type="text" id="profile-username-input" class="w-full px-3 py-2 text-xs font-semibold">
-                    </div>
+            <div class="p-5 space-y-3">
+                <div>
+                    <label class="block text-[11px] text-slate-500 mb-1">Аты-жөні</label>
+                    <input type="text" id="profile-fullname-input" class="w-full px-3 py-2 text-xs font-semibold">
                 </div>
-            </div>
-
-            <div id="cabinet-security-pane" class="hidden p-5 grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div class="space-y-3">
-                    <div class="text-xs font-bold text-slate-700">Аккаунттың баптаулары</div>
-                    <div>
-                        <label class="block text-[11px] text-slate-500 mb-1">Жаңа құпиясөз:</label>
-                        <input type="password" id="profile-password-input" class="w-full px-3 py-2 text-xs font-semibold">
-                    </div>
+                <div>
+                    <label class="block text-[11px] text-slate-500 mb-1">Логин</label>
+                    <input type="text" id="profile-username-input" class="w-full px-3 py-2 text-xs font-semibold">
                 </div>
-                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5 text-[11px] text-slate-600">
-                    <div class="font-bold text-slate-800 mb-1">Құпиясөзге қойылған талаптар</div>
-                    <div>- Кем дегенде 8 таңба</div>
-                    <div>- Арнайы таңбалар</div>
-                    <div>- Бас және кіші әріптер</div>
-                    <div>- Сандар</div>
+                <div>
+                    <label class="block text-[11px] text-slate-500 mb-1">Құпиясөз</label>
+                    <input type="password" id="profile-password-input" class="w-full px-3 py-2 text-xs font-semibold">
                 </div>
             </div>
 
@@ -767,17 +655,13 @@
         let studentGradesSubTab = 'subjects';
         let teacherDashboardTerm = '2 тоқсан';
         let teacherDashboardWeekNum = '1-апта';
-        let teacherDashboardLegendOpen = false;
+        let teacherSelectedDayFilter = '';
 
         let bilimLimitSettings = { startDate: '', endDate: '', reason: '' };
-        let currentQrSessionId = null;
-        let qrListenerUnsubscribe = null;
-
         let bilimTests = [];
         let testResults = {};
         let bilimSubscriptions = {};
         let subscriptionSettings = { startDate: '', endDate: '' };
-
         let aiIntegrations = {};
         let aiPendingPayload = null;
 
@@ -785,7 +669,7 @@
             dataLimited: false,
             dataDeleted: false,
             platformRestricted: false,
-            lockdownMessage: "В целях кибербезопасности доступ к платформе BilimLand временно ограничен.",
+            lockdownMessage: "Қолжетімділік уақытша шектелді.",
             twoFactorEnforced: true,
             autoBackupEnabled: true,
             lastBackupTime: "",
@@ -801,8 +685,6 @@
         let tempQuestions = [];
         let lastCloudSyncTime = 0;
         let cloudSyncPromise = null;
-        let wasOfflineState = !navigator.onLine;
-        let netMonitorInterval = null;
         let dbLoadTimer = null;
 
         function hydrateLogos() {
@@ -812,6 +694,96 @@
                 el.innerHTML = '';
                 el.appendChild(tpl.content.cloneNode(true));
             });
+        }
+
+        function focusRoleLogin(role) {
+            const hint = document.getElementById('role-login-hint');
+            const inp = document.getElementById('login-username');
+            if (hint) hint.innerText = role === 'parent' ? 'Ата-ана' : 'Оқушы';
+            if (inp) inp.focus();
+        }
+
+        function openStudentAuthModal() {
+            switchStudentAuthTab('login');
+            document.getElementById('student-auth-modal').classList.remove('hidden');
+        }
+
+        function closeStudentAuthModal() {
+            document.getElementById('student-auth-modal').classList.add('hidden');
+        }
+
+        function switchStudentAuthTab(tab) {
+            const lForm = document.getElementById('student-modal-login-form');
+            const rForm = document.getElementById('student-modal-reg-form');
+            const lBtn = document.getElementById('st-tab-login');
+            const rBtn = document.getElementById('st-tab-reg');
+            if (tab === 'login') {
+                lForm.classList.remove('hidden');
+                rForm.classList.add('hidden');
+                lBtn.className = 'pb-1 border-b-2 border-[#00a859] text-[#00a859]';
+                rBtn.className = 'pb-1 border-b-2 border-transparent text-slate-500';
+            } else {
+                lForm.classList.add('hidden');
+                rForm.classList.remove('hidden');
+                rBtn.className = 'pb-1 border-b-2 border-[#00a859] text-[#00a859]';
+                lBtn.className = 'pb-1 border-b-2 border-transparent text-slate-500';
+            }
+        }
+
+        async function handleStudentModalLogin(e) {
+            e.preventDefault();
+            const uVal = document.getElementById('st-login-user').value.trim();
+            const pVal = document.getElementById('st-login-pass').value.trim();
+            showSpinner();
+            await loadDataFromCloud(true);
+            const found = users.find(u => u.username === uVal && u.password === pVal && u.role === 'student');
+            hideSpinner();
+            if (!found) {
+                showIosToast(false, "Қате", "");
+                return;
+            }
+            if (found.status === 'blocked') {
+                showIosToast(false, "Бұғатталған", "");
+                return;
+            }
+            closeStudentAuthModal();
+            registerAndCheckSession(found);
+        }
+
+        async function handleStudentModalRegister(e) {
+            e.preventDefault();
+            const nameVal = document.getElementById('st-reg-name').value.trim();
+            const uVal = document.getElementById('st-reg-user').value.trim();
+            const pVal = document.getElementById('st-reg-pass').value.trim();
+            if (!nameVal || !uVal || !pVal) return;
+
+            if (cyberState.platformRestricted) {
+                showIosToast(false, "Шектелген", "");
+                return;
+            }
+
+            showSpinner();
+            await loadDataFromCloud(true);
+            if (users.some(u => u.username === uVal)) {
+                hideSpinner();
+                showIosToast(false, "Логин бос емес", "");
+                return;
+            }
+            const newStudent = {
+                username: uVal,
+                password: pVal,
+                role: 'student',
+                name: nameVal,
+                parentOf: '',
+                warningReason: '',
+                status: 'active'
+            };
+            users.push(newStudent);
+            await recordSecurityEvent("Оқушы тіркелді", uVal, uVal);
+            await saveDataToCloud();
+            hideSpinner();
+            closeStudentAuthModal();
+            registerAndCheckSession(newStudent);
         }
 
         function toggleLoginPasswordVisibility() {
@@ -858,26 +830,8 @@
             }
         });
 
-        function switchCabinetModalTab(tab) {
-            const gPane = document.getElementById('cabinet-general-pane');
-            const sPane = document.getElementById('cabinet-security-pane');
-            const gBtn = document.getElementById('cab-tab-general');
-            const sBtn = document.getElementById('cab-tab-security');
-            if (tab === 'general') {
-                gPane.classList.remove('hidden');
-                sPane.classList.add('hidden');
-                gBtn.className = 'pb-1 border-b-2 border-[#00a859] text-[#00a859]';
-                sBtn.className = 'pb-1 border-b-2 border-transparent text-slate-500';
-            } else {
-                gPane.classList.add('hidden');
-                sPane.classList.remove('hidden');
-                sBtn.className = 'pb-1 border-b-2 border-[#00a859] text-[#00a859]';
-                gBtn.className = 'pb-1 border-b-2 border-transparent text-slate-500';
-            }
-        }
-
         function getUserInitials(nameStr) {
-            if (!nameStr) return 'BL';
+            if (!nameStr) return 'BC';
             const parts = nameStr.trim().split(/\s+/);
             if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
             return nameStr.slice(0, 2).toUpperCase();
@@ -890,96 +844,6 @@
             else if (currentUser.role === 'teacher') switchTab('teacher_dashboard');
             else if (currentUser.role === 'parent') switchTab('parent_schedule');
             else switchTab('student_schedule');
-        }
-
-        function openAnnouncementQuickToast() {
-            if (currentAnnouncement) {
-                showIosToast(true, "Хабарландыру", currentAnnouncement);
-            } else {
-                showIosToast(true, "Хабарландыру", "—");
-            }
-        }
-
-        function getCurrentSignalBarsCount() {
-            if (!navigator.onLine) return 0;
-            const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-            if (conn) {
-                if (conn.downlink !== undefined) {
-                    if (conn.downlink >= 5) return 4;
-                    if (conn.downlink >= 1.5) return 3;
-                    if (conn.downlink >= 0.4) return 2;
-                    return 1;
-                }
-                if (conn.effectiveType) {
-                    if (conn.effectiveType === '4g') return 4;
-                    if (conn.effectiveType === '3g') return 3;
-                    if (conn.effectiveType === '2g') return 2;
-                    return 1;
-                }
-            }
-            return 4;
-        }
-
-        function updateIphoneNetworkUI(triggerToastOnChange = false) {
-            const widget = document.getElementById('iphone-network-widget');
-            const barsWrap = document.getElementById('iphone-signal-bars');
-            const offlineBadge = document.getElementById('iphone-offline-badge');
-            if (!widget || !barsWrap || !offlineBadge) return;
-
-            if (!currentUser) {
-                widget.classList.add('hidden');
-                return;
-            }
-            widget.classList.remove('hidden');
-
-            const isOnline = navigator.onLine;
-            if (!isOnline) {
-                widget.classList.add('offline-glass');
-                barsWrap.classList.add('hidden');
-                offlineBadge.classList.remove('hidden');
-                if (triggerToastOnChange && !wasOfflineState) {
-                    showIosToast(false, "Желі", "Өшті");
-                }
-                wasOfflineState = true;
-            } else {
-                widget.classList.remove('offline-glass');
-                offlineBadge.classList.add('hidden');
-                barsWrap.classList.remove('hidden');
-
-                const level = getCurrentSignalBarsCount();
-                const cols = barsWrap.querySelectorAll('.iphone-bar-col');
-                cols.forEach((col, index) => {
-                    const stick = col.querySelector('.iphone-bar-stick');
-                    const dot = col.querySelector('.iphone-bar-dot');
-                    if (index < level) {
-                        stick.classList.add('active');
-                        dot.classList.add('active');
-                    } else {
-                        stick.classList.remove('active');
-                        dot.classList.remove('active');
-                    }
-                });
-
-                if (triggerToastOnChange && wasOfflineState) {
-                    showIosToast(true, "Желі", "Қосылды");
-                }
-                wasOfflineState = false;
-            }
-        }
-
-        function initRealtimeNetworkMonitor() {
-            wasOfflineState = !navigator.onLine;
-            updateIphoneNetworkUI(false);
-            window.addEventListener('online', () => updateIphoneNetworkUI(true));
-            window.addEventListener('offline', () => updateIphoneNetworkUI(true));
-            const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-            if (conn && conn.addEventListener) {
-                conn.addEventListener('change', () => updateIphoneNetworkUI(false));
-            }
-            if (netMonitorInterval) clearInterval(netMonitorInterval);
-            netMonitorInterval = setInterval(() => {
-                if (currentUser) updateIphoneNetworkUI(true);
-            }, 2500);
         }
 
         function showIosToast(success, title, desc) {
@@ -995,17 +859,16 @@
                 box.className = "flex items-center gap-3 p-3 rounded-xl shadow-xl border border-emerald-400/40 bg-[#007a41]/95 text-white text-xs font-semibold";
                 icon.className = "w-5 h-5 rounded-full bg-[#00a859] text-white flex items-center justify-center font-bold text-[11px] shrink-0";
                 icon.innerHTML = "OK";
-                titleElem.innerText = title || "";
             } else {
                 box.className = "flex items-center gap-3 p-3 rounded-xl shadow-xl border border-rose-400/40 bg-rose-800/95 text-white text-xs font-semibold";
                 icon.className = "w-5 h-5 rounded-full bg-rose-600 text-white flex items-center justify-center font-bold text-[11px] shrink-0";
                 icon.innerHTML = "X";
-                titleElem.innerText = title || "";
             }
 
+            titleElem.innerText = title || "";
             descElem.innerText = desc || "";
             container.classList.add('show');
-            window.iosToastTimer = setTimeout(() => { container.classList.remove('show'); }, 2600);
+            window.iosToastTimer = setTimeout(() => { container.classList.remove('show'); }, 2400);
         }
 
         function getCurrentFormattedDateTime() {
@@ -1085,7 +948,6 @@
             };
         }
 
-        // А — қызыл таңбалы адам (ауырып жатыр), С — қызғылт сары / оранжевый таңбалы адам (себепті)
         function getAttendanceUserStickerHtml(status, dateStr = '') {
             if (status === 'А') {
                 return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-rose-100 border border-rose-300 text-rose-700 font-bold text-[10px]" title="${dateStr}"><svg class="w-3.5 h-3.5 text-rose-600 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg><span>А</span></span>`;
@@ -1130,7 +992,7 @@
                 teachClass: "Сынып", teachSched: "Кесте", teachNews: "Жаңалықтар",
                 teachKtp: "КТЖ", teachSup: "Қолдау", teachTest: "BilimTest",
                 teachAI: "Work with AI",
-                studSched: "Менің кестем", studHw: "Үй тапсырмасы", studGrades: "Бағалар",
+                studSched: "Кесте", studHw: "Үй тапсырмасы", studGrades: "Бағалар",
                 studNews: "Жаңалықтар", studContact: "Байланыс", studJoin: "Код",
                 studSup: "Қолдау", studTest: "BilimTest",
                 parentSched: "Кесте", parentGrades: "Бағалар", parentNews: "Жаңалықтар",
@@ -1147,7 +1009,7 @@
                 teachClass: "Класс", teachSched: "Расписание", teachNews: "Новости",
                 teachKtp: "КТП", teachSup: "Поддержка", teachTest: "BilimTest",
                 teachAI: "Work with AI",
-                studSched: "Моё расписание", studHw: "Домашнее задание", studGrades: "Оценки",
+                studSched: "Расписание", studHw: "Домашнее задание", studGrades: "Оценки",
                 studNews: "Новости", studContact: "Связь", studJoin: "Код",
                 studSup: "Поддержка", studTest: "BilimTest",
                 parentSched: "Расписание", parentGrades: "Оценки", parentNews: "Новости",
@@ -1164,7 +1026,7 @@
                 teachClass: "Class", teachSched: "Schedule", teachNews: "News",
                 teachKtp: "KTP", teachSup: "Support", teachTest: "BilimTest",
                 teachAI: "Work with AI",
-                studSched: "My Schedule", studHw: "Homework", studGrades: "Grades",
+                studSched: "Schedule", studHw: "Homework", studGrades: "Grades",
                 studNews: "News", studContact: "Contact", studJoin: "Code",
                 studSup: "Support", studTest: "BilimTest",
                 parentSched: "Schedule", parentGrades: "Grades", parentNews: "News",
@@ -1262,11 +1124,8 @@
             if (!banner) return;
 
             if (cyberState && cyberState.platformRestricted) {
-                if (msgEl) {
-                    msgEl.innerText = cyberState.lockdownMessage || "В целях кибербезопасности доступ к платформе BilimLand временно ограничен.";
-                }
+                if (msgEl) msgEl.innerText = cyberState.lockdownMessage || "Қолжетімділік уақытша шектелді.";
                 banner.classList.remove('hidden');
-
                 if (currentUser && !isPrivilegedStaffRole(currentUser.role)) {
                     logout(true);
                 }
@@ -1317,9 +1176,8 @@
                     boot.style.opacity = '0';
                     setTimeout(() => boot.remove(), 220);
                 }
-            }, 250);
+            }, 220);
 
-            initRealtimeNetworkMonitor();
             await loadDataFromCloud(true);
 
             if (!users.some(u => u.username === 'admin')) {
@@ -1331,7 +1189,6 @@
             }
 
             applyPlatformLockdownUI();
-            checkURLForBilimWebQR();
         };
 
         function showSpinner(text = "") {
@@ -1378,7 +1235,7 @@
                                 dataLimited: false,
                                 dataDeleted: false,
                                 platformRestricted: false,
-                                lockdownMessage: "В целях кибербезопасности доступ к платформе BilimLand временно ограничен.",
+                                lockdownMessage: "Қолжетімділік уақытша шектелді.",
                                 twoFactorEnforced: true,
                                 autoBackupEnabled: true,
                                 lastBackupTime: "",
@@ -1438,7 +1295,6 @@
             document.getElementById('profile-fullname-input').value = currentUser.name || '';
             document.getElementById('profile-username-input').value = currentUser.username || '';
             document.getElementById('profile-password-input').value = currentUser.password || '';
-            switchCabinetModalTab('general');
             document.getElementById('user-profile-modal').classList.remove('hidden');
         }
 
@@ -1458,7 +1314,7 @@
             let oldUsername = currentUser.username;
             if (newUsername !== oldUsername && users.some(u => u.username === newUsername)) {
                 hideSpinner();
-                showIosToast(false, "Қате", "Логин бос емес");
+                showIosToast(false, "Логин бос емес", "");
                 return;
             }
 
@@ -1502,111 +1358,6 @@
             renderTabContent();
         }
 
-        function openBilimWebQRModal() {
-            currentQrSessionId = 'bilimweb_session_' + Math.random().toString(36).substring(2, 11);
-            document.getElementById('bilimweb-qr-modal').classList.remove('hidden');
-            let qrUrl = window.location.href.split('?')[0] + '?bilim_qr=' + currentQrSessionId;
-            document.getElementById('bilimweb-qr-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(qrUrl)}`;
-
-            if (useFirebase) {
-                qrListenerUnsubscribe = db.collection('bilimweb_sessions').doc(currentQrSessionId).onSnapshot((doc) => {
-                    if (doc.exists && doc.data().status === 'approved') {
-                        let approvedUser = doc.data().user;
-                        closeBilimWebQRModal();
-                        if (qrListenerUnsubscribe) qrListenerUnsubscribe();
-                        if (cyberState.platformRestricted && !isPrivilegedStaffRole(approvedUser.role)) {
-                            showIosToast(false, "Шектелген", "");
-                            return;
-                        }
-                        registerAndCheckSession(approvedUser);
-                    }
-                });
-            }
-        }
-
-        function closeBilimWebQRModal() {
-            document.getElementById('bilimweb-qr-modal').classList.add('hidden');
-            if (qrListenerUnsubscribe) qrListenerUnsubscribe();
-        }
-
-        async function handleBilimWebDirectLogin(e) {
-            e.preventDefault();
-            let uVal = document.getElementById('bilimweb-direct-username').value.trim();
-            let pVal = document.getElementById('bilimweb-direct-password').value.trim();
-            showSpinner();
-            await loadDataFromCloud(true);
-            let found = users.find(u => u.username === uVal && u.password === pVal);
-            hideSpinner();
-
-            if (!found) {
-                failedLoginAttemptsMap[uVal || 'unknown'] = (failedLoginAttemptsMap[uVal || 'unknown'] || 0) + 1;
-                await recordSecurityEvent("Қате кіру", `Логин: ${uVal}`, uVal);
-                showIosToast(false, "Қате", "");
-                return;
-            }
-            if (found.status === 'blocked') {
-                showIosToast(false, "Бұғатталған", "");
-                return;
-            }
-            if (cyberState.platformRestricted && !isPrivilegedStaffRole(found.role)) {
-                showIosToast(false, "Шектелген", "");
-                return;
-            }
-            closeBilimWebQRModal();
-            registerAndCheckSession(found);
-        }
-
-        function checkURLForBilimWebQR() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const qrSession = urlParams.get('bilim_qr');
-            if (qrSession) {
-                currentQrSessionId = qrSession;
-                document.getElementById('login-section').classList.add('hidden');
-                document.getElementById('bilimweb-mobile-modal').classList.remove('hidden');
-            }
-        }
-
-        async function confirmMobileQRLogin() {
-            let loginInput = document.getElementById('bilimweb-login-username').value.trim();
-            let passwordInput = document.getElementById('bilimweb-confirm-password').value.trim();
-            if (!loginInput || !passwordInput) return;
-
-            await loadDataFromCloud(true);
-            let targetUser = users.find(u => u.username === loginInput && u.password === passwordInput);
-            if (!targetUser) {
-                failedLoginAttemptsMap[loginInput] = (failedLoginAttemptsMap[loginInput] || 0) + 1;
-                await recordSecurityEvent("Қате QR кіру", `Логин: ${loginInput}`, loginInput);
-                showIosToast(false, "Қате", "");
-                return;
-            }
-            if (cyberState.platformRestricted && !isPrivilegedStaffRole(targetUser.role)) {
-                showIosToast(false, "Шектелген", "");
-                return;
-            }
-
-            showSpinner();
-            if (useFirebase && currentQrSessionId) {
-                try {
-                    await db.collection('bilimweb_sessions').doc(currentQrSessionId).set({
-                        status: 'approved',
-                        user: targetUser,
-                        timestamp: firebase.firestore.FieldValue.serverTimestamp()
-                    });
-                    hideSpinner();
-                    window.location.href = window.location.pathname;
-                } catch(err) {
-                    hideSpinner();
-                }
-            } else {
-                hideSpinner();
-                registerAndCheckSession(targetUser);
-            }
-        }
-
-        function cancelMobileQRLogin() {
-            window.location.href = window.location.pathname;
-        }
-
         async function registerAndCheckSession(userObj) {
             await loadDataFromCloud(true);
             let ua = navigator.userAgent;
@@ -1631,7 +1382,7 @@
                 browser,
                 active: true
             });
-            await recordSecurityEvent("Жүйеге кіру", `${deviceName} / ${browser}`, userObj.username);
+            await recordSecurityEvent("Кіру", `${deviceName} / ${browser}`, userObj.username);
             await saveDataToCloud();
             localStorage.setItem('bilim_current_session_id', sessionId);
             authenticateUserSession(userObj);
@@ -1646,7 +1397,6 @@
             document.getElementById('welcome-text').innerText = currentUser.name;
             document.getElementById('user-initials-badge').innerText = ini;
             document.getElementById('dropdown-initials-badge').innerText = ini;
-            updateIphoneNetworkUI(false);
 
             let roleTitle = 'Оқушы';
             if (currentUser.role === 'admin') roleTitle = 'Әкімші';
@@ -1685,7 +1435,7 @@
                 }
                 if (cyberState.platformRestricted && !isPrivilegedStaffRole(foundUser.role)) {
                     hideSpinner();
-                    errorDiv.innerText = 'В целях кибербезопасности доступ временно ограничен.';
+                    errorDiv.innerText = 'Шектелген';
                     errorDiv.classList.remove('hidden');
                     return;
                 }
@@ -1706,14 +1456,11 @@
         function checkBanners() {
             const annBanner = document.getElementById('announcement-banner');
             const annText = document.getElementById('announcement-text');
-            const bellDot = document.getElementById('bell-dot');
             if (currentAnnouncement) {
                 annText.innerText = currentAnnouncement;
                 annBanner.classList.remove('hidden');
-                if (bellDot) bellDot.classList.remove('hidden');
             } else {
                 annBanner.classList.add('hidden');
-                if (bellDot) bellDot.classList.add('hidden');
             }
 
             const warnBanner = document.getElementById('warning-banner');
@@ -1747,7 +1494,6 @@
             if (dbLoadTimer) { clearInterval(dbLoadTimer); dbLoadTimer = null; }
             currentUser = null;
             localStorage.removeItem('bilim_current_session_id');
-            document.getElementById('iphone-network-widget').classList.add('hidden');
             document.getElementById('login-section').classList.remove('hidden');
             document.getElementById('dashboard-section').classList.add('hidden');
             document.getElementById('announcement-banner').classList.add('hidden');
@@ -1846,10 +1592,8 @@
             return `
                 <div class="space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <h2 class="text-lg font-bold text-slate-800">Сабақ кестесі</h2>
-                        <div class="text-xs text-slate-600">
-                            Белсенді <span class="font-bold text-slate-800 ml-1">2026–2027</span>
-                        </div>
+                        <h2 class="text-lg font-bold text-slate-800">Кесте</h2>
+                        <div class="text-xs font-bold text-slate-700">2026–2027</div>
                     </div>
 
                     <div>
@@ -1862,11 +1606,11 @@
 
                     <div class="bl-week-bar shadow-xs">
                         <div onclick="shiftScheduleDay(-1)" class="bl-week-cell flex items-center justify-center gap-1 text-[10px]">
-                            <span>&lt;</span> <span>Алдыңғы апта</span>
+                            <span>&lt;</span>
                         </div>
                         ${dayCellsHtml}
                         <div onclick="shiftScheduleDay(1)" class="bl-week-cell flex items-center justify-center gap-1 text-[10px]">
-                            <span>Келесі апта</span> <span>&gt;</span>
+                            <span>&gt;</span>
                         </div>
                     </div>
 
@@ -1880,8 +1624,8 @@
                                 <thead>
                                     <tr class="border-b border-slate-200 text-[11px] font-semibold text-slate-500">
                                         <th class="py-2.5 px-4 w-12">№</th>
-                                        <th class="py-2.5 px-4">Пән және мұғалім</th>
-                                        <th class="py-2.5 px-4">Уақыт және кабинет</th>
+                                        <th class="py-2.5 px-4">Пән</th>
+                                        <th class="py-2.5 px-4">Уақыт</th>
                                         <th class="py-2.5 px-4">Тақырып</th>
                                         <th class="py-2.5 px-4">Сабақ</th>
                                         <th class="py-2.5 px-4">Үй тапсырмасы</th>
@@ -1925,7 +1669,7 @@
         }
 
         /* ========================================================= */
-        /* TEACHER DASHBOARD (3304.jpg STYLE)                        */
+        /* TEACHER DASHBOARD (TODAY GREEN + DAY LESSON & CLASS)      */
         /* ========================================================= */
         function renderTeacherDashboardUI() {
             if (cyberState.dataLimited) {
@@ -1937,6 +1681,8 @@
             const diffToMon = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
             const monday = new Date(now);
             monday.setDate(now.getDate() + diffToMon);
+
+            let todayDayName = (dayOfWeek >= 1 && dayOfWeek <= 6) ? daysList[dayOfWeek - 1] : '';
 
             let weekDaysData = [];
             for (let i = 0; i < 6; i++) {
@@ -1951,57 +1697,63 @@
             let startRange = weekDaysData[0].shortDate + '.' + now.getFullYear();
             let endRange = weekDaysData[5].shortDate + '.' + now.getFullYear();
 
-            let teacherLessons = schedules.filter(s => (s.teacherUsername && s.teacherUsername === currentUser.username) || (s.teacherName && s.teacherName === currentUser.name));
+            let teacherLessons = schedules.filter(s =>
+                (s.teacherUsername && s.teacherUsername === currentUser.username) ||
+                (s.teacherName && s.teacherName === currentUser.name)
+            );
 
-            let weekHeaderColsHtml = weekDaysData.map(wd => `
-                <div class="py-2.5 px-2 text-center border-r border-slate-100 last:border-r-0 ${wd.isToday ? 'bg-emerald-50/70' : 'bg-white'}">
-                    <div class="text-[10px] text-slate-400 font-medium">${wd.dayName}</div>
-                    <div class="text-xs font-bold mt-0.5 ${wd.isToday ? 'text-[#00a859]' : 'text-slate-700'}">
-                        ${wd.isToday ? '• ' : ''}${wd.shortDate}
-                    </div>
-                </div>
-            `).join('');
+            let filteredLessons = teacherSelectedDayFilter
+                ? teacherLessons.filter(l => (l.day || 'Дүйсенбі') === teacherSelectedDayFilter)
+                : teacherLessons;
+
+            let weekHeaderColsHtml = weekDaysData.map(wd => {
+                let isSelected = teacherSelectedDayFilter === wd.dayName;
+                let headerClass = wd.isToday
+                    ? 'bg-[#00a859] text-white border-[#00924d]'
+                    : (isSelected ? 'bg-emerald-50 text-[#00924d]' : 'bg-white text-slate-700');
+
+                return `
+                    <button type="button" onclick="teacherSelectedDayFilter = (teacherSelectedDayFilter === '${wd.dayName}' ? '' : '${wd.dayName}'); renderTabContent()" class="py-2.5 px-2 text-center border-r border-slate-100 last:border-r-0 w-full ${headerClass}">
+                        <div class="text-[10px] font-semibold ${wd.isToday ? 'text-emerald-100' : 'text-slate-400'}">${wd.dayName}</div>
+                        <div class="text-xs font-extrabold mt-0.5">${wd.shortDate}</div>
+                    </button>
+                `;
+            }).join('');
 
             let colsHtml = weekDaysData.map(wd => {
-                let dayLessons = teacherLessons.filter(l => (l.day || 'Дүйсенбі') === wd.dayName);
+                let dayLessons = filteredLessons.filter(l => (l.day || 'Дүйсенбі') === wd.dayName);
                 let cardsHtml = dayLessons.map(l => {
                     let assignKey = `${l.className}|||${l.subject}`;
                     let isConducted = Boolean(l.conducted || l.topic);
                     return `
-                        <div class="p-2.5 rounded-lg bg-white border border-slate-200 space-y-1 text-left shadow-2xs">
-                            <div class="flex items-center justify-between gap-1">
-                                <span class="text-xs font-bold text-slate-900 truncate">${l.subject}</span>
-                                <span class="w-2 h-2 rounded-full bg-blue-500 shrink-0"></span>
-                            </div>
-                            <div class="text-[10px] text-slate-500">${l.className}</div>
+                        <div class="p-2.5 rounded-lg bg-white border ${wd.isToday ? 'border-[#00a859]' : 'border-slate-200'} space-y-1 text-left">
+                            <div class="text-xs font-extrabold text-slate-900 truncate">${l.subject}</div>
+                            <div class="text-xs font-bold text-[#00a859] truncate">${l.className}</div>
                             <div class="flex items-center gap-1 pt-0.5">
                                 <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-[#00a859] font-bold text-[9px]">ФБ</span>
                                 <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 font-bold text-[9px]">БЖБ</span>
                                 <span class="px-1.5 py-0.5 rounded bg-pink-100 text-pink-700 font-bold text-[9px]">ТЖБ</span>
                             </div>
-                            <div class="text-[10px] pt-1">
-                                <span class="text-slate-400">Мәртебе:</span>
-                                <span class="font-bold ${isConducted ? 'text-[#00a859]' : 'text-rose-600'}">${isConducted ? 'Өткізілді' : 'Өткізілмеді'}</span>
+                            <div class="text-[10px] font-bold ${isConducted ? 'text-[#00a859]' : 'text-rose-600'}">
+                                ${isConducted ? 'Өткізілді' : 'Өткізілмеді'}
                             </div>
-                            <div class="text-[10px] text-slate-600 truncate">Үй тапсырмасы: ${l.homework || '—'}</div>
-                            <div class="text-[10px] text-slate-600 truncate">Тақырыбы: ${l.topic || '—'}</div>
-                            <div class="text-[10px] text-slate-500">Уақыт: ${l.time || '—'}</div>
+                            <div class="text-[10px] text-slate-500">${l.time || '—'}</div>
                             <button onclick="openJournalFromDashboard('${assignKey}')" class="mt-1 w-full py-1 bg-[#00a859] hover:bg-[#00924d] text-white rounded font-semibold text-[10px]">
                                 Журнал
                             </button>
                         </div>
                     `;
                 }).join('');
+
                 return `
-                    <div class="border-r border-slate-100 last:border-r-0 p-2 space-y-2 min-h-[190px] bg-slate-50/40">
-                        ${cardsHtml || '<div class="text-[10px] text-slate-300 text-center pt-8">—</div>'}
+                    <div class="border-r border-slate-100 last:border-r-0 p-2 space-y-2 min-h-[160px] ${wd.isToday ? 'bg-emerald-50/40' : 'bg-slate-50/30'}">
+                        ${cardsHtml || '<div class="text-[10px] text-slate-300 text-center pt-6">—</div>'}
                     </div>
                 `;
             }).join('');
 
             let quickAssignmentsHtml = assignments.length > 0 ? `
                 <div class="bl-card p-4 space-y-2.5">
-                    <div class="text-xs font-bold text-slate-700">Журналдар</div>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                         ${assignments.map(a => {
                             let isOpen = isJournalOpenForAssignment(a.key);
@@ -2025,41 +1777,16 @@
 
             return `
                 <div class="space-y-4">
-                    <div class="rounded-xl bg-gradient-to-r from-[#00a859] to-[#10b981] text-white px-5 py-3 flex flex-wrap items-center justify-between gap-3">
-                        <div class="text-xs sm:text-sm font-bold">Бақылау журналы</div>
-                        <button type="button" onclick="switchTab('teacher_journal')" class="px-3.5 py-1.5 rounded-lg border border-white/80 hover:bg-white/15 text-xs font-semibold">
-                            Журналға өту
-                        </button>
-                    </div>
-
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <h2 class="text-base sm:text-lg font-bold text-slate-800">
-                            <span class="text-[#00a859]">Мұғалімнің бақылау тақтасы</span> - ${startRange} - ${endRange}
+                            <span class="text-[#00a859]">Бақылау тақтасы</span> — ${startRange} - ${endRange}
                         </h2>
-                        <div class="text-xs text-slate-600">
-                            Белсенді <span class="font-bold text-slate-800 ml-1">2026–2027</span>
-                        </div>
-                    </div>
-
-                    <div class="bl-card px-4 py-2.5">
-                        <button type="button" onclick="teacherDashboardLegendOpen=!teacherDashboardLegendOpen; renderTabContent()" class="w-full flex items-center justify-between text-xs font-semibold text-slate-700">
-                            <span>Таңбаларды белгілеу</span>
-                            <span class="text-slate-400">${teacherDashboardLegendOpen ? 'Көрсету -' : 'Көрсету +'}</span>
-                        </button>
-                        ${teacherDashboardLegendOpen ? `
-                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2.5 mt-2.5 border-t border-slate-100 text-[11px] text-slate-600 items-center">
-                                <div><span class="inline-block w-2.5 h-2.5 rounded-xs bg-blue-600 mr-1.5"></span>ФБ</div>
-                                <div><span class="inline-block w-2.5 h-2.5 rounded-xs bg-amber-500 mr-1.5"></span>БЖБ / ТЖБ</div>
-                                <div class="flex items-center gap-1">${getAttendanceUserStickerHtml('А')} <span>А — ауырып жатыр</span></div>
-                                <div class="flex items-center gap-1">${getAttendanceUserStickerHtml('С')} <span>С — себепті</span></div>
-                            </div>
-                        ` : ''}
+                        <div class="text-xs font-bold text-[#00a859]">${todayDayName || '2026–2027'}</div>
                     </div>
 
                     <div class="bl-card overflow-hidden">
-                        <div class="p-4 border-b border-slate-100 flex flex-wrap gap-3">
+                        <div class="p-3.5 border-b border-slate-100 flex flex-wrap gap-3 items-end">
                             <div>
-                                <div class="text-[10px] text-slate-400 mb-1">Тоқсан</div>
                                 <select onchange="teacherDashboardTerm=this.value; renderTabContent()" class="w-36 px-2.5 py-1.5 text-xs font-semibold">
                                     <option ${teacherDashboardTerm==='1 тоқсан'?'selected':''}>1 тоқсан</option>
                                     <option ${teacherDashboardTerm==='2 тоқсан'?'selected':''}>2 тоқсан</option>
@@ -2068,13 +1795,13 @@
                                 </select>
                             </div>
                             <div>
-                                <div class="text-[10px] text-slate-400 mb-1">Апта</div>
                                 <select onchange="teacherDashboardWeekNum=this.value; renderTabContent()" class="w-36 px-2.5 py-1.5 text-xs font-semibold">
                                     <option ${teacherDashboardWeekNum==='1-апта'?'selected':''}>1-апта</option>
                                     <option ${teacherDashboardWeekNum==='5-апта'?'selected':''}>5-апта</option>
                                     <option ${teacherDashboardWeekNum==='9-апта'?'selected':''}>9-апта</option>
                                 </select>
                             </div>
+                            ${teacherSelectedDayFilter ? `<button type="button" onclick="teacherSelectedDayFilter=''; renderTabContent()" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">${teacherSelectedDayFilter} (X)</button>` : ''}
                         </div>
 
                         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border-b border-slate-100">
@@ -2134,10 +1861,7 @@
                 : [];
 
             return JSON.stringify({
-                system: "BilimLand External AI Journal Filler",
-                account: currentUser.username,
                 provider: cfg.provider,
-                bridgeToken: cfg.bridgeToken,
                 className,
                 subject,
                 date: dateStr,
@@ -2311,10 +2035,6 @@
                             <div class="text-xs font-bold text-slate-900">${aiPendingPayload.className} — ${aiPendingPayload.subject} (${aiPendingPayload.date})</div>
                             <button onclick="aiPendingPayload=null; renderTabContent()" class="text-xs font-bold text-slate-400">X</button>
                         </div>
-                        <div class="text-xs text-slate-600">
-                            <div><b>Тақырып:</b> ${aiPendingPayload.topic || '—'}</div>
-                            <div><b>Үй тапсырмасы:</b> ${aiPendingPayload.homework || '—'}</div>
-                        </div>
                         <div class="overflow-x-auto">
                             <table class="gov-table">
                                 <thead><tr><th>Оқушы</th><th>Түрі</th><th>Балл</th><th>Пікір</th></tr></thead>
@@ -2418,18 +2138,18 @@
             return `
                 <div id="cyber-db-telemetry-panel" class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div class="text-xs font-extrabold text-slate-800">Server Database — Жүктеме (Load)</div>
+                        <div class="text-xs font-extrabold text-slate-800">Server Database</div>
                         <div class="flex items-center gap-3 text-[11px] font-bold text-slate-600">
                             <span>IOPS: <b class="text-slate-900">${m.iopsVal}</b></span>
                             <span>Latency: <b class="text-slate-900">${m.latencyMs} ms</b></span>
-                            <span>Connections: <b class="text-[#00a859]">${m.activeConnections}</b></span>
+                            <span>Conn: <b class="text-[#00a859]">${m.activeConnections}</b></span>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                         <div class="p-3 rounded-lg bg-white border border-slate-200 space-y-1.5">
                             <div class="flex justify-between text-xs font-bold">
-                                <span>DB Load</span>
+                                <span>DB</span>
                                 <span class="text-[#00a859]">${m.dbLoadPct}%</span>
                             </div>
                             <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
@@ -2439,7 +2159,7 @@
 
                         <div class="p-3 rounded-lg bg-white border border-slate-200 space-y-1.5">
                             <div class="flex justify-between text-xs font-bold">
-                                <span>Server CPU</span>
+                                <span>CPU</span>
                                 <span class="text-slate-800">${m.cpuLoadPct}%</span>
                             </div>
                             <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
@@ -2449,7 +2169,7 @@
 
                         <div class="p-3 rounded-lg bg-white border border-slate-200 space-y-1.5">
                             <div class="flex justify-between text-xs font-bold">
-                                <span>Memory (RAM)</span>
+                                <span>RAM</span>
                                 <span class="text-slate-800">${m.ramLoadPct}%</span>
                             </div>
                             <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
@@ -2490,7 +2210,7 @@
             showSpinner();
             await loadDataFromCloud(true);
             cyberState.dataLimited = !cyberState.dataLimited;
-            await recordSecurityEvent(cyberState.dataLimited ? "Limit All Data" : "Limit OFF", "", currentUser.username);
+            await recordSecurityEvent(cyberState.dataLimited ? "Limit ON" : "Limit OFF", "", currentUser.username);
             await saveDataToCloud();
             hideSpinner();
             renderTabContent();
@@ -2528,9 +2248,7 @@
         async function cyberTogglePlatformLockdown(enableLockdown) {
             let msgInput = document.getElementById('cyber-lockdown-msg-input');
             let customMsg = msgInput ? msgInput.value.trim() : '';
-            if (!customMsg) {
-                customMsg = "В целях кибербезопасности доступ к платформе BilimLand временно ограничен.";
-            }
+            if (!customMsg) customMsg = "Қолжетімділік уақытша шектелді.";
 
             showSpinner();
             await loadDataFromCloud(true);
@@ -2665,19 +2383,19 @@
                 bodyHtml = `
                     <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
                         <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                            <div class="text-[11px] font-semibold text-slate-500">Қауіп деңгейі</div>
+                            <div class="text-[11px] font-semibold text-slate-500">Risk</div>
                             <div class="text-lg font-extrabold text-slate-900 mt-0.5">${risk.levelText} (${risk.riskScore}%)</div>
                         </div>
                         <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                            <div class="text-[11px] font-semibold text-slate-500">Қолданушылар</div>
+                            <div class="text-[11px] font-semibold text-slate-500">Users</div>
                             <div class="text-lg font-extrabold text-slate-900 mt-0.5">${users.length}</div>
                         </div>
                         <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                            <div class="text-[11px] font-semibold text-slate-500">Қате кіру</div>
+                            <div class="text-[11px] font-semibold text-slate-500">Failed</div>
                             <div class="text-lg font-extrabold text-rose-600 mt-0.5">${risk.failedCount}</div>
                         </div>
                         <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                            <div class="text-[11px] font-semibold text-slate-500">Күйі</div>
+                            <div class="text-[11px] font-semibold text-slate-500">Status</div>
                             <div class="text-xs font-bold text-slate-800 mt-1">${cyberState.platformRestricted ? 'Шектелген' : 'Белсенді'}</div>
                         </div>
                     </div>
@@ -2819,7 +2537,7 @@
                         <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
                             <div class="font-bold text-slate-700">Database Load</div>
                             <div class="mt-2 space-y-1">
-                                <div>DB Load: <b>${m.dbLoadPct}%</b></div>
+                                <div>DB: <b>${m.dbLoadPct}%</b></div>
                                 <div>CPU: <b>${m.cpuLoadPct}%</b></div>
                                 <div>RAM: <b>${m.ramLoadPct}%</b></div>
                             </div>
@@ -3116,7 +2834,7 @@
             const panel = document.getElementById('active-content-panel');
 
             if (isBilimLimitActive() && activeTab !== 'sessions_management' && activeTab !== 'student_support' && activeTab !== 'teacher_support' && activeTab !== 'parent_support') {
-                panel.innerHTML = `<div class="p-8 text-center bg-amber-50 border border-amber-200 rounded-xl text-xs font-bold text-amber-900">BilimLimit: ${bilimLimitSettings.reason || ''}</div>`;
+                panel.innerHTML = `<div class="p-8 text-center bg-amber-50 border border-amber-200 rounded-xl text-xs font-bold text-amber-900">${bilimLimitSettings.reason || 'Limit'}</div>`;
                 return;
             }
 
@@ -3130,7 +2848,7 @@
                 let currentSessId = localStorage.getItem('bilim_current_session_id');
                 let sessionRows = mySessions.length > 0 ? mySessions.map((s) => `
                     <tr class="text-xs">
-                        <td class="font-bold">${s.device} ${s.id === currentSessId ? '<span class="text-[#00a859] font-extrabold">(Ағымдағы)</span>' : ''}</td>
+                        <td class="font-bold">${s.device} ${s.id === currentSessId ? '<span class="text-[#00a859] font-extrabold">*</span>' : ''}</td>
                         <td>${s.ip || '—'}</td>
                         <td>${s.browser}</td>
                         <td>${s.date} / ${s.time}</td>
@@ -3145,7 +2863,7 @@
 
                 panel.innerHTML = `
                     <div class="bl-card p-5">
-                        <h3 class="text-sm font-bold text-slate-800 border-b border-slate-100 pb-2.5 mb-3.5">Құпиясөз және кіру тарихы</h3>
+                        <h3 class="text-sm font-bold text-slate-800 border-b border-slate-100 pb-2.5 mb-3.5">Сеанстар</h3>
                         <div class="overflow-x-auto"><table class="gov-table"><thead><tr><th>Құрылғы</th><th>IP</th><th>Браузер</th><th>Уақыты</th><th>Әрекет</th></tr></thead><tbody>${sessionRows}</tbody></table></div>
                     </div>
                 `;
@@ -3318,7 +3036,6 @@
                         <tr class="text-xs">
                             <td class="font-bold">${u.name}</td>
                             <td>@${u.username}</td>
-                            <td><b>${u.password}</b></td>
                             <td><span class="px-2 py-0.5 rounded font-bold uppercase text-[9px] bg-emerald-50 text-[#00a859]">${u.role}</span></td>
                             <td>${u.role === 'parent' ? (u.parentOf || '—') : '—'}</td>
                             <td>${u.username !== 'admin' ? `<button onclick="deleteSystemUser('${u.username}')" class="px-2 py-1 bg-rose-50 text-rose-600 rounded font-bold">Жою</button>` : '—'}</td>
@@ -3345,7 +3062,7 @@
                                 </div>
                                 <button onclick="registerNewUser()" class="px-4 py-2 bg-[#00a859] text-white rounded-lg text-xs font-bold">Сақтау</button>
                             </div>
-                            <div class="overflow-x-auto"><table class="gov-table"><thead><tr><th>Аты-жөні</th><th>Логин</th><th>Құпиясөз</th><th>Рөл</th><th>Бала</th><th>Әрекет</th></tr></thead><tbody>${allUsersList}</tbody></table></div>
+                            <div class="overflow-x-auto"><table class="gov-table"><thead><tr><th>Аты-жөні</th><th>Логин</th><th>Рөл</th><th>Бала</th><th>Әрекет</th></tr></thead><tbody>${allUsersList}</tbody></table></div>
                         </div>
                     `;
                 } else if (activeTab === 'admin_limit') {
@@ -3473,7 +3190,7 @@
                             let attStatus = getStudentAttendanceStatusForDate(s.username, dStr);
                             let entry = norm.formEntries.find(e => e.date === dStr);
                             if (isStudentAbsentMark(attStatus)) {
-                                return `<td class="text-center bg-slate-50" title="Сабақта жоқ: баға қойылмайды">${getAttendanceUserStickerHtml(attStatus, dStr)}</td>`;
+                                return `<td class="text-center bg-slate-50">${getAttendanceUserStickerHtml(attStatus, dStr)}</td>`;
                             }
                             return `<td onclick="openTeacherGradeCellModal('${s.username}', '${currentAssign.subject}', 'ФБ', '${dStr}', '', 10, 'ФБ')" class="bc-cell-fb text-center cursor-pointer hover:bg-emerald-50">${entry ? `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-extrabold">${entry.score}</span>` : '<span class="text-slate-300">+</span>'}</td>`;
                         }).join('');
@@ -3481,7 +3198,7 @@
                         let bzhbCellsHtml = approvedBzhbList.map(sa => {
                             let attStatus = getStudentAttendanceStatusForDate(s.username, sa.date);
                             if (isStudentAbsentMark(attStatus)) {
-                                return `<td class="bc-cell-bzhb text-center" title="Сабақта жоқ: баға қойылмайды">${getAttendanceUserStickerHtml(attStatus, sa.date)}</td>`;
+                                return `<td class="bc-cell-bzhb text-center">${getAttendanceUserStickerHtml(attStatus, sa.date)}</td>`;
                             }
                             let entry = norm.bzhbEntries.find(e => e.assessmentId === sa.id) || norm.bzhbEntries.find(e => e.date === sa.date);
                             return `<td onclick="openTeacherGradeCellModal('${s.username}', '${currentAssign.subject}', 'БЖБ', '${sa.date}', '${sa.id}', ${sa.maxScore}, '${sa.title.replace(/'/g, '')}')" class="bc-cell-bzhb text-center cursor-pointer">${entry ? `<span class="font-extrabold text-amber-900">${entry.score}/${sa.maxScore}</span>` : '<span class="text-amber-500 text-[10px] font-bold">+</span>'}</td>`;
@@ -3490,7 +3207,7 @@
                         let tzhbCellsHtml = approvedTzhbList.map(sa => {
                             let attStatus = getStudentAttendanceStatusForDate(s.username, sa.date);
                             if (isStudentAbsentMark(attStatus)) {
-                                return `<td class="bc-cell-tzhb text-center" title="Сабақта жоқ: баға қойылмайды">${getAttendanceUserStickerHtml(attStatus, sa.date)}</td>`;
+                                return `<td class="bc-cell-tzhb text-center">${getAttendanceUserStickerHtml(attStatus, sa.date)}</td>`;
                             }
                             let entry = norm.tzhbEntries.find(e => e.assessmentId === sa.id) || norm.tzhbEntries.find(e => e.date === sa.date);
                             return `<td onclick="openTeacherGradeCellModal('${s.username}', '${currentAssign.subject}', 'ТЖБ', '${sa.date}', '${sa.id}', ${sa.maxScore}, '${sa.title.replace(/'/g, '')}')" class="bc-cell-tzhb text-center cursor-pointer">${entry ? `<span class="font-extrabold text-pink-900">${entry.score}/${sa.maxScore}</span>` : '<span class="text-pink-500 text-[10px] font-bold">+</span>'}</td>`;
@@ -3641,8 +3358,8 @@
                                                     <td>
                                                         <select id="att_status_${s.username}" class="p-1 text-xs font-bold">
                                                             <option value="+" ${attRecord === '+' ? 'selected' : ''}>+</option>
-                                                            <option value="А" ${attRecord === 'А' ? 'selected' : ''}>А (ауырып жатыр)</option>
-                                                            <option value="С" ${attRecord === 'С' ? 'selected' : ''}>С (себепті)</option>
+                                                            <option value="А" ${attRecord === 'А' ? 'selected' : ''}>А</option>
+                                                            <option value="С" ${attRecord === 'С' ? 'selected' : ''}>С</option>
                                                         </select>
                                                     </td>
                                                     <td><button onclick="saveAttendance('${s.username}')" class="px-3 py-1 bg-[#00a859] text-white rounded font-bold text-[10px]">OK</button></td>
@@ -3814,8 +3531,8 @@
                         <td>
                             <select id="att_status_${s.username}" class="p-1 text-xs font-bold">
                                 <option value="+" ${attRecord === '+' ? 'selected' : ''}>+</option>
-                                <option value="А" ${attRecord === 'А' ? 'selected' : ''}>А (ауырып жатыр)</option>
-                                <option value="С" ${attRecord === 'С' ? 'selected' : ''}>С (себепті)</option>
+                                <option value="А" ${attRecord === 'А' ? 'selected' : ''}>А</option>
+                                <option value="С" ${attRecord === 'С' ? 'selected' : ''}>С</option>
                             </select>
                         </td>
                         <td><button onclick="saveAttendance('${s.username}')" class="px-3 py-1 bg-[#00a859] text-white rounded font-bold text-[10px]">OK</button></td>
@@ -4296,7 +4013,7 @@
                 return `<tr><td>${sub}</td><td>${norm.percent || 0}%</td><td>${norm.status || norm.final || '—'}</td></tr>`;
             }).join('');
             let w = window.open('', '', 'width=800,height=600');
-            w.document.write(`<html><head><title>BilimLand</title><style>body{font-family:sans-serif;padding:20px;}table{width:100%;border-collapse:collapse;}th,td{border:1px solid #ccc;padding:8px;text-align:left;}</style></head><body><h2>${currentUser.name}</h2><table><thead><tr><th>Пән</th><th>%</th><th>Мәртебе / Баға</th></tr></thead><tbody>${rows}</tbody></table></body></html>`);
+            w.document.write(`<html><head><title>BilimClass</title><style>body{font-family:sans-serif;padding:20px;}table{width:100%;border-collapse:collapse;}th,td{border:1px solid #ccc;padding:8px;text-align:left;}</style></head><body><h2>${currentUser.name}</h2><table><thead><tr><th>Пән</th><th>%</th><th>Мәртебе / Баға</th></tr></thead><tbody>${rows}</tbody></table></body></html>`);
             w.document.close();
             w.print();
         }
@@ -4494,38 +4211,4 @@
         }
 
         async function replyTicket(idx) {
-            let text = document.getElementById(`reply_${idx}`).value.trim();
-            if (!text) return;
-            showSpinner();
-            await loadDataFromCloud(true);
-            if (supportTickets[idx]) supportTickets[idx].reply = text;
-            await saveDataToCloud();
-            hideSpinner();
-            renderTabContent();
-        }
-
-        async function issueWarningPrompt(uName) {
-            let reason = prompt("Себеп:");
-            if (reason === null) return;
-            showSpinner();
-            await loadDataFromCloud(true);
-            let u = users.find(x => x.username === uName);
-            if (u) u.warningReason = reason.trim();
-            await saveDataToCloud();
-            hideSpinner();
-            renderTabContent();
-        }
-
-        async function toggleBlockUser(uName) {
-            showSpinner();
-            await loadDataFromCloud(true);
-            let u = users.find(x => x.username === uName);
-            if (u) u.status = (u.status === 'blocked') ? 'active' : 'blocked';
-            await recordSecurityEvent("Статус өзгерді", `${uName}: ${u ? u.status : ''}`, currentUser.username);
-            await saveDataToCloud();
-            hideSpinner();
-            renderTabContent();
-        }
-    </script>
-</body>
-</html>
+            let text = document.getElementById(
